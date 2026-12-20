@@ -4,6 +4,7 @@ import PlantCard from './PlantCard';
 import useReveal from './useReveal';
 import { CATEGORIES, getPlant, getRelated, getGallery } from '../data/plants';
 import { Arrow, Mail, Truck, Store } from './Icons';
+import FavButton from './FavButton';
 
 // one photo (or a zoomed close-up of a photo)
 const Photo = ({ view, alt }) => (
@@ -85,6 +86,7 @@ const PlantDetail = () => {
             <div className="detail__actions">
               <Link to={enquire} className="btn btn-primary">Enquire about this plant <Arrow width={18} height={18} /></Link>
               <Link to={{ pathname: '/contact', hash: '#store' }} className="btn btn-outline">Visit our store</Link>
+              <FavButton plant={plant} variant="full" />
             </div>
             <p className="detail__note">Contact us for the exact price. Prices can change with the size of the plant.</p>
 
