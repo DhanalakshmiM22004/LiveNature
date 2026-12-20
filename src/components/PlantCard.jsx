@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Arrow } from './Icons';
+import FavButton from './FavButton';
 
 const PlantCard = ({ plant, delay = 0 }) => {
   const to = `/plant/${plant.id}`;
@@ -9,6 +10,7 @@ const PlantCard = ({ plant, delay = 0 }) => {
         <img src={plant.img} alt={plant.name} loading="lazy" />
         {plant.price && <span className="plant__price">{plant.price}</span>}
       </Link>
+      <FavButton plant={plant} />
       <div className="plant__body">
         <h3><Link to={to}>{plant.name}</Link></h3>
         {plant.latin && <em className="plant__latin">{plant.latin}</em>}
