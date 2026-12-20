@@ -4,6 +4,7 @@ const path = require('path');
 const crypto = require('crypto');
 const dns = require('dns');
 const mongoose = require('mongoose');
+const { pickName } = require('./names');
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const FILE = path.join(DATA_DIR, 'users.json');
@@ -21,7 +22,7 @@ const writeFile = (users) => {
   fs.renameSync(tmp, FILE);
 };
 
-const toPlain = (u) => (u ? { id: String(u._id || u.id), fullName: u.fullName || u.name || u.username || '', email: u.email, password: u.password } : null);
+const toPlain = (u) => (u ? { id: String(u._id || u.id), fullName: pickName(u), email: u.email, password: u.password } : null);
 
 exports.mode = () => mode;
 
@@ -64,8 +65,23 @@ exports.init = async () => {
 
 exports.findByEmail = async (email) => {
   const e = norm(email);
-  if (mode === 'mongo') return toPlain(await require('../models/User').findOne({ email: e }));
+  // .lean() = raw record, so older accounts that saved the name under another field are still read
+  if (mode === 'mongo') return toPlain(await require('../models/User').findOne({ email: e }).lean());
   return toPlain(readFile().find((u) => u.email === e));
+};
+
+// Saves the person's name on their account
+exports.updateName = async (id, fullName) => {
+  if (mode === 'mongo') {
+    await require('../models/User').updateOne({ _id: id }, { $set: { fullName } });
+    return;
+  }
+  const users = readFile();
+  const user = users.find((u) => u.id === id);
+  if (user) {
+    user.fullName = fullName;
+    writeFile(users);
+  }
 };
 
 exports.create = async ({ fullName, email, password }) => {
