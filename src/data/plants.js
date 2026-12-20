@@ -82,7 +82,7 @@ const CATEGORIES_RAW = {
         "title": "Indoor Plant",
         "plants": [
           {
-            "img": "/img/1737037680833.jpg",
+            "img": "/img/1737037680863.jpg",
             "name": "Haworthia",
             "latin": "",
             "desc": "A small succulent perfect for shelves and desks, safe for pets.",
@@ -103,7 +103,7 @@ const CATEGORIES_RAW = {
             "price": "₹299-₹839"
           },
           {
-            "img": "/img/1737037680863.jpg",
+            "img": "/img/1737037680833.jpg",
             "name": "Calathea",
             "latin": "",
             "desc": "Popular for its vibrant, patterned leaves, it is entirely safe for pets.",
@@ -388,7 +388,7 @@ const CATEGORIES_RAW = {
             "price": "₹549-₹999"
           },
           {
-            "img": "/img/OIP.jpeg",
+            "img": "/img/6d1cea4ba2e35a23c62646c655f0216c.jpg",
             "name": "Ficus",
             "latin": "Ficus benjamina",
             "desc": "Removes pollutants like formaldehyde and trichloroethylene.",
@@ -417,11 +417,9 @@ const EXTRA_PHOTOS = {
   'spider-plant': ['/img/1735478385933.jpg', '/img/1735638044132.jpg'],
   'peace-lily': ['/img/1735469937251.jpg', '/img/1746082693862-removebg-preview.png'],
   'boston-fern': ['/img/1735633107463.jpg'],
-  'pothos': ['/img/1735478714626.jpg'],
-  'swiss-cheese-plant': ['/img/1735633107433.jpg', '/img/1735478714608.jpg'],
   'bird-s-nest-fern': ['/img/1735478714638.webp'],
   'aloe-vera': ['/img/1737035788441.jpg'],
-  'ficus': ['/img/6d1cea4ba2e35a23c62646c655f0216c.jpg'],
+  'heartleaf-philodendron': ['/img/1735478714626.jpg'],
   'aglaonema': ['/img/1746107702873-removebg-preview.png'],
   'baby-rubber-plant': ['/img/1746082693819-removebg-preview.png'],
 };
