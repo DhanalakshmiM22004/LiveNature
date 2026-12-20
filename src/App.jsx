@@ -6,6 +6,7 @@ import CategoryPage from './components/CategoryPage';
 import PlantDetail from './components/PlantDetail';
 import Contact from './components/Contact';
 import About from './components/About';
+import Favorites from './components/Favorites';
 import SignIn from './components/SignIn';
 import SignUp from './components/SignUp';
 import ScrollManager from './components/ScrollManager';
@@ -29,6 +30,7 @@ const App = () => {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
+      <Route path="/favorites" element={<Favorites />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/plant/:id" element={<PlantDetail />} />
       <Route path="/signin" element={<SignIn />} />
