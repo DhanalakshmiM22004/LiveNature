@@ -30,8 +30,10 @@ exports.signin = async (req, res) => {
       return res.status(400).json({ error: 'Invalid credentials' });
     }
 
-    const token = jwt.sign({ id: user.id, fullName: user.fullName }, process.env.JWT_SECRET, 60 * 60);
-    res.json({ message: 'Login successful!', token, fullName: user.fullName });
+    // older accounts may have no saved name: fall back to the start of the email
+    const fullName = user.fullName || String(email).split('@')[0];
+    const token = jwt.sign({ id: user.id, fullName }, process.env.JWT_SECRET, 60 * 60);
+    res.json({ message: 'Login successful!', token, fullName });
   } catch (err) {
     console.error('Signin error:', err.message);
     res.status(500).json({ error: 'Server error' });
