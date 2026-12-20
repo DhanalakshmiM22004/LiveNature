@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { Menu, Close } from './Icons';
+import { Menu, Close, Heart } from './Icons';
+import { useFavorites } from './favoritesContext';
 
 const Nav = () => {
   const navigate = useNavigate();
@@ -8,6 +9,7 @@ const Nav = () => {
   const [userName, setUserName] = useState(localStorage.getItem('fullName'));
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { count } = useFavorites();
 
   // refresh the signed-in name whenever the page changes (after sign in / out)
   useEffect(() => {
@@ -49,6 +51,11 @@ const Nav = () => {
           </nav>
 
           <div className="nav__auth">
+            <NavLink to="/favorites" className="nav__fav" aria-label={`Favourites (${count})`}>
+              <Heart width={20} height={20} fill={count > 0 ? 'currentColor' : 'none'} />
+              {count > 0 && <span className="nav__badge">{count}</span>}
+              <span className="nav__favtext">Favourites</span>
+            </NavLink>
             {userName ? (
               <>
                 <span className="nav__user">
