@@ -2,18 +2,19 @@ import { useState, useEffect } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { Menu, Close, Heart } from './Icons';
 import { useFavorites } from './favoritesContext';
+import { getUserName, clearSession } from '../utils/session';
 
 const Nav = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const [userName, setUserName] = useState(localStorage.getItem('fullName'));
+  const [userName, setUserName] = useState(getUserName);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { count } = useFavorites();
 
   // refresh the signed-in name whenever the page changes (after sign in / out)
   useEffect(() => {
-    setUserName(localStorage.getItem('fullName'));
+    setUserName(getUserName());
     setOpen(false);
   }, [pathname]);
 
@@ -25,8 +26,7 @@ const Nav = () => {
   }, []);
 
   const signOut = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('fullName');
+    clearSession();
     setUserName(null);
     navigate('/');
   };
