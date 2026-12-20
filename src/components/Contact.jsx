@@ -37,15 +37,39 @@ const Contact = () => {
     e.preventDefault();
     setSending(true);
     setStatus({ type: '', text: '' });
-    // everything is sent inside the "message" so it works with your existing EmailJS template
-    const message =
-      `${form.message}\n\n--- Enquiry details ---\n` +
-      `Plant: ${form.plant || '-'}\nPhone: ${form.phone || '-'}\nPreferred: ${form.method}`;
+    // All details are put into ONE text, and sent under every common EmailJS field name
+    // (message / comment ...), so they show up in the email whichever name your template uses.
+    const details =
+      `Message: ${form.message}\n` +
+      `Phone: ${form.phone || '-'}\n` +
+      `Plant: ${form.plant || '-'}\n` +
+      `Delivery or store visit: ${form.method}`;
     try {
       await emailjs.send(
         SITE.emailjs.serviceId,
         SITE.emailjs.templateId,
-        { name: form.name, email: form.email, phone: form.phone, plant: form.plant, method: form.method, message },
+        {
+          // separate fields (use them in the EmailJS template as {{phone}}, {{plant}}, {{method}})
+          name: form.name,
+          email: form.email,
+          phone: form.phone || '-',
+          plant: form.plant || '-',
+          method: form.method,
+          // the full text, under the names templates usually use
+          message: details,
+          comment: details,
+          comments: details,
+          text: details,
+          msg: details,
+          user_message: details,
+          // other common names
+          from_name: form.name,
+          user_name: form.name,
+          from_email: form.email,
+          user_email: form.email,
+          reply_to: form.email,
+          subject: `Contact Us: ${form.plant || 'New enquiry'} (${form.name})`,
+        },
         SITE.emailjs.publicKey
       );
       setSent(true);
