@@ -43,6 +43,7 @@ const Footer = () => {
             <ul>
               <li><Link to="/">Home</Link></li>
               <li><Link to="/about">About us</Link></li>
+              <li><Link to="/favorites">My favourites</Link></li>
               <li><Link to="/contact">Contact</Link></li>
               <li><Link to="/signin">Sign in</Link></li>
               <li><Link to="/signup">Create account</Link></li>
