@@ -21,7 +21,7 @@ const writeFile = (users) => {
   fs.renameSync(tmp, FILE);
 };
 
-const toPlain = (u) => (u ? { id: String(u._id || u.id), fullName: u.fullName, email: u.email, password: u.password } : null);
+const toPlain = (u) => (u ? { id: String(u._id || u.id), fullName: u.fullName || u.name || u.username || '', email: u.email, password: u.password } : null);
 
 exports.mode = () => mode;
 
