@@ -10,6 +10,13 @@ const nameFromToken = (token) => {
   }
 };
 
+// "dhanalakshmi.22004@gmail.com" -> "Dhanalakshmi"
+const prettyName = (email) => {
+  const words = String(email || '').split('@')[0].split(/[._\-+]+/).filter((w) => w && !/^\d+$/.test(w))
+    .map((w) => w.replace(/\d+$/, '')).filter(Boolean).map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+  return words.join(' ');
+};
+
 // Name to show in the menu, or null when nobody is signed in
 export const getUserName = () => {
   const name = localStorage.getItem('fullName');
@@ -24,7 +31,7 @@ export const getUserName = () => {
 
 // Call after a successful sign in
 export const saveSession = (data, email = '') => {
-  const name = (!bad(data.fullName) && data.fullName) || nameFromToken(data.token || '') || email.split('@')[0] || 'My account';
+  const name = (!bad(data.fullName) && data.fullName) || nameFromToken(data.token || '') || prettyName(email) || 'My account';
   localStorage.setItem('token', data.token);
   localStorage.setItem('fullName', name);
 };
