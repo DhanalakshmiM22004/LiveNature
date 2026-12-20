@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('../utils/jwt');
 const store = require('../utils/userStore');
+const { prettyName } = require('../utils/names');
 
 exports.signup = async (req, res) => {
   try {
@@ -30,12 +31,11 @@ exports.signin = async (req, res) => {
       return res.status(400).json({ error: 'Invalid credentials' });
     }
 
-    // older accounts may have no saved name: fall back to the start of the email
-    const fullName = user.fullName || String(email).split('@')[0];
+    // older accounts may have no saved name: show a tidy name from the email and ask for the real one
+    const needsName = !user.fullName;
+    const fullName = user.fullName || prettyName(email);
     const token = jwt.sign({ id: user.id, fullName }, process.env.JWT_SECRET, 60 * 60);
-    res.json({ message: 'Login successful!', token, fullName });
+    res.json({ message: 'Login successful!', token, fullName, needsName });
   } catch (err) {
     console.error('Signin error:', err.message);
     res.status(500).json({ error: 'Server error' });
-  }
-};
