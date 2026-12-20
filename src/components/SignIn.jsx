@@ -4,6 +4,11 @@ import AuthLayout from './AuthLayout';
 import Field from './Field';
 import { Mail, Lock } from './Icons';
 import { signin } from '../utils/api';
+import { saveSession } from '../utils/session';
+
+const NETWORK_ERROR = import.meta.env.PROD
+  ? 'Cannot reach the server right now. It may be waking up, please wait a minute and try again.'
+  : 'Cannot connect to the backend server. Start it first: open a second terminal, run  cd Backend  then  npm start  (see README).';
 
 const SignIn = () => {
   const [email, setEmail] = useState('');
@@ -19,11 +24,10 @@ const SignIn = () => {
     setLoading(true);
     try {
       const data = await signin(email, password);
-      localStorage.setItem('token', data.token);
-      localStorage.setItem('fullName', data.fullName);
+      saveSession(data, email);
       navigate('/');
     } catch (err) {
-      setError(err.response ? err.response.data?.error || 'Something went wrong. Please try again.' : 'Cannot connect to the backend server. Start it first: open a second terminal, run  cd Backend  then  npm start  (see README).');
+      setError(err.response ? err.response.data?.error || 'Something went wrong. Please try again.' : NETWORK_ERROR);
     } finally {
       setLoading(false);
     }
