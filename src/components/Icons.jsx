@@ -1,0 +1,26 @@
+const base = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
+
+export const Arrow = (p) => (<svg {...base} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>);
+export const Menu = (p) => (<svg {...base} {...p}><path d="M4 7h16M4 12h16M4 17h16" /></svg>);
+export const Close = (p) => (<svg {...base} {...p}><path d="M6 6l12 12M18 6L6 18" /></svg>);
+export const Search = (p) => (<svg {...base} {...p}><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>);
+export const Mail = (p) => (<svg {...base} {...p}><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M3 8l9 6 9-6" /></svg>);
+export const Lock = (p) => (<svg {...base} {...p}><rect x="4" y="11" width="16" height="9" rx="3" /><path d="M8 11V8a4 4 0 018 0v3" /></svg>);
+export const User = (p) => (<svg {...base} {...p}><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-4 5-5 8-5s6.5 1 8 5" /></svg>);
+export const Eye = (p) => (<svg {...base} {...p}><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>);
+export const EyeOff = (p) => (<svg {...base} {...p}><path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0112 6c6.5 0 10 6 10 6a17 17 0 01-3.2 3.9M6.5 7.5C3.8 9.3 2 12 2 12s3.5 6 10 6c1.4 0 2.7-.3 3.8-.7M9.9 9.9a3 3 0 004.2 4.2" /></svg>);
+export const Leaf = (p) => (<svg {...base} {...p}><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15" /><path d="M5 19c3-5 6-8 10-10" /></svg>);
+export const Paw = (p) => (<svg {...base} {...p}><circle cx="6" cy="11" r="2" /><circle cx="10" cy="6.5" r="2" /><circle cx="15" cy="6.5" r="2" /><circle cx="19" cy="11" r="2" /><path d="M12 12c-3 0-5.5 3.2-5.5 5.2 0 1.8 1.6 2.3 3 2 1-.2 1.6-.5 2.5-.5s1.5.3 2.5.5c1.4.3 3-.2 3-2 0-2-2.5-5.2-5.5-5.2z" /></svg>);
+export const Moon = (p) => (<svg {...base} {...p}><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" /></svg>);
+export const Wind = (p) => (<svg {...base} {...p}><path d="M3 9h11a3 3 0 10-3-3M3 15h15a3 3 0 11-3 3M3 12h8" /></svg>);
+export const Truck = (p) => (<svg {...base} {...p}><path d="M2 6h12v10H2zM14 10h4l4 3v3h-8" /><circle cx="7" cy="18" r="2" /><circle cx="17" cy="18" r="2" /></svg>);
+export const Heart = (p) => (<svg {...base} {...p}><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z" /></svg>);
+export const Shield = (p) => (<svg {...base} {...p}><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>);
+export const Instagram = (p) => (<svg {...base} {...p}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="1" fill="currentColor" /></svg>);
+export const Pinterest = (p) => (<svg {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="M11 20l1.5-6.5M9 10c.6-1.800 2.200-2.600 3.800-2.200 1.600.4 2.100 2.200 1.300 3.700-.8 1.500-2.300 2-3.300 1.100" /></svg>);
+export const Facebook = (p) => (<svg {...base} {...p}><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" /></svg>);
+export const Phone = (p) => (<svg {...base} {...p}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" /></svg>);
+export const Pin = (p) => (<svg {...base} {...p}><path d="M12 21s7-6.200 7-12a7 7 0 10-14 0c0 5.800 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>);
+export const Store = (p) => (<svg {...base} {...p}><path d="M4 9l1.500-5h13L20 9" /><path d="M5 9v11h14V9" /><path d="M4 9a2.600 2.600 0 005.300 0 2.600 2.600 0 005.400 0A2.600 2.600 0 0020 9" /><path d="M10 20v-5h4v5" /></svg>);
+export const Check = (p) => (<svg {...base} {...p}><path d="M5 12.500l4.500 4.500L19 7.500" /></svg>);
+export const Clock = (p) => (<svg {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>);
