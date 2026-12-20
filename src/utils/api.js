@@ -15,6 +15,11 @@ export const signin = async (email, password) => {
   return response.data;
 };
 
+export const saveName = async (token, fullName) => {
+  const response = await axios.patch(`${API_BASE_URL}/profile`, { fullName }, { headers: { Authorization: `Bearer ${token}` } });
+  return response.data;
+};
+
 export const signout = () => {
   localStorage.removeItem('token');
   localStorage.removeItem('fullName');
